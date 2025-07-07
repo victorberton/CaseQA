@@ -64,8 +64,6 @@ Then ('o portal exibirá a seguinte mensagem de erro {string}', (errorMessageInc
 //cenário 5: Login com Senha incorreta
 When ('digita sua Senha {string} incorretamente', (password) => {
   loginPage.fillPassword(password)
-  cy.log(`${password}`)
-  cy.wait(3000)
 })
 
 //Cenário 06: Esqueci minha senha
