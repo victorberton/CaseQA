@@ -33,7 +33,7 @@ When ('o usuário digita seu Nome {string} com sucesso', (username) => {
 
 When ('digita sua Senha {string} com sucesso', (password) => {
   loginPage.fillPassword(password)
-  cy.screenshotComData('fillInLoginFields.png', ['login']);
+  cy.screenshotComData('fillInLoginFields', ['login']);
 })
 
 When ('clica no botão Entrar', () => {

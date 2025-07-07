@@ -4,6 +4,7 @@ const createEsbuildPlugin = require("@badeball/cypress-cucumber-preprocessor/esb
 const { addCucumberPreprocessorPlugin } = require("@badeball/cypress-cucumber-preprocessor");
 
 module.exports = defineConfig({
+  projectId: 'ce8w9s',
   e2e: {
     specPattern: "cypress/e2e/**/*.feature",
     async setupNodeEvents(on, config) {

@@ -33,15 +33,16 @@ Cypress.Commands.add('login', (username, password) => {
   cy.get('#password').type(password);
   cy.get('button[type="submit"]').click();
 
-  cy.wait(5000) // Aguarda 5 segundos para garantir que a página carregou completamente
-  cy.get('[data-page-id="login"]').then($body => {
-    if ($body.find('.session-modal').length > 0) {
 
-      // A modal apareceu
+  cy.wait(5000) // Aguarda 5 segundos para garantir que a página carregou completamente
+  
+  cy.get('body', { timeout: 10000 }).then(($body) => {
+    const sessionModal = $body.find('.session-modal').length > 0;
+
+    if (sessionModal) {
       cy.get('.session-modal').should('be.visible');
       cy.get('[type="button"]').contains('Sim').click();
     } else {
-      // A modal de múltiplas sessões não apareceu, teste segue em frente
       cy.log('Modal de múltiplas sessões não apareceu, seguindo com o teste');
     }
   });
@@ -56,7 +57,7 @@ Cypress.Commands.add('login', (username, password) => {
       } else {
         // A modal de termos não apareceu, teste segue em frente
         cy.log('Modal não apareceu, seguindo com o teste');
-      }
+      } 
     });
 
     cy.wait(5000)
